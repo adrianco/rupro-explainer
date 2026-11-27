@@ -155,7 +155,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <p class="cap"><span class="n">11 / 33</span><b>Meta-LLM routes every request to the right model, automatically — an illustrative ~70% cheaper.</b><small>Requests from all your workspaces go through Meta-LLM to an OpenRouter account. Easy work goes to cheaper models and lower effort, hard work to the strongest: you pay less per token and use fewer tokens. A fixed configuration built on MetaHarness.</small></p>
     <p class="cap"><span class="n">12 / 33</span><b>MetaHarness replaces the fixed config: every repo gets its own.</b><small>Each repo defines its own levels, effort settings and which models they route to — one repo may use four levels including a local model, another only two — instead of one setting for everything.</small></p>
     <p class="cap"><span class="n">13 / 33</span><b>Freeze the model, evolve the harness.</b><small>MetaHarness proposes changes to a repo’s harness and measures each one with a Darwin benchmark — gates and replay. Only changes that prove lift are promoted, after independent review. The model stays fixed.</small></p>
-    <p class="cap"><span class="n">14 / 33</span><b>Workflow automation: repeatable runs that measure what improved.</b><small>Automated workflows run on a trigger — nightly or on merge. Agents plan, build and test in a workspace, a benchmark scores the result against the repo’s goals, and reviewed changes ship. Illustrative metrics: coverage rising, latency falling, more features shipping.</small></p>
+    <p class="cap"><span class="n">14 / 33</span><b>Workflow automation: repeatable runs that measure what improved.</b><small>Automated workflows run on a trigger — nightly or on merge. Agents plan, build and test in a workspace, a benchmark scores the result against the repo’s goals, and reviewed changes ship. Illustrative metrics: coverage rising, latency falling, and a faster test suite so more, smaller changes flow through the pipeline.</small></p>
     <p class="cap"><span class="n">15 / 33</span><b>ruPro isn’t only for software: the same pattern fits many industries.</b><small>Software delivery, retail operations (stock exceptions and replenishment) and media production (briefs, edits and publication approvals) are three of the industry dashboards in the public demo. Each gets its own workspace, tools, goal metric and benchmark, with a human in the review loop.</small></p>
     <p class="cap"><span class="n">16 / 33</span><b>Every workflow reports to the one dashboard — and to your phone.</b><small>Software delivery, retail operations and media production side by side: outcomes, trends, tokens and cost in a single view.</small></p>
     <p class="cap"><span class="n">17 / 33</span><b>RuvNet Brain: your AI answers from rUv’s real source, not from memory.</b><small>One offline brain on your machine indexes 210+ RuvNet repos. Ask a question and it retrieves the exact source, cites the file and verifies the passage exists — or honestly says it doesn’t know.</small></p>
@@ -822,14 +822,14 @@ const nz=(g,k)=>1+0.012*Math.sin(g*7.3+k);
 const F={
  cov:g=>(61+32*(1-Math.exp(-g/4.5)))*nz(g,1),      // test coverage %
  lat:g=>(420-230*(1-Math.exp(-g/5)))*nz(g,2),      // p95 latency ms
- feat:g=>(2+5*(1-Math.exp(-g/6)))*nz(g,3),         // features per release
+ dur:g=>(42-28*(1-Math.exp(-g/4.5)))*nz(g,3),         // test suite duration, minutes
  dep:g=>(48-34*(1-Math.exp(-g/3.5)))*nz(g,4),      // minutes to deploy
  sup:g=>(14-10*(1-Math.exp(-g/4)))*nz(g,5),        // stock exceptions per week
  mkt:g=>(6.0-3.6*(1-Math.exp(-g/4.5)))*nz(g,6)};   // approval cycle, days
-const FMT={cov:v=>Math.round(v)+'%',lat:v=>Math.round(v)+' ms',feat:v=>v.toFixed(1),dep:v=>Math.round(v)+' min',sup:v=>Math.round(v)+' / wk',mkt:v=>v.toFixed(1)+' days'};
-const DLT={cov:v=>'▲ +'+Math.round(v-F.cov(0))+' pts',lat:v=>'▼ '+Math.round((1-v/F.lat(0))*100)+'%',feat:v=>'▲ ×'+(v/F.feat(0)).toFixed(1),
+const FMT={cov:v=>Math.round(v)+'%',lat:v=>Math.round(v)+' ms',dur:v=>Math.round(v)+' min',dep:v=>Math.round(v)+' min',sup:v=>Math.round(v)+' / wk',mkt:v=>v.toFixed(1)+' days'};
+const DLT={cov:v=>'▲ +'+Math.round(v-F.cov(0))+' pts',lat:v=>'▼ '+Math.round((1-v/F.lat(0))*100)+'%',dur:v=>'▼ '+Math.round((1-v/F.dur(0))*100)+'%',
  dep:v=>'▼ '+Math.round((1-v/F.dep(0))*100)+'%',sup:v=>'▼ '+Math.round((1-v/F.sup(0))*100)+'%',mkt:v=>'▼ '+Math.round((1-v/F.mkt(0))*100)+'%'};
-const RNG={cov:[55,98],lat:[160,440],feat:[1,8.5],dep:[8,52],sup:[2,16],mkt:[2,6.5]};
+const RNG={cov:[55,98],lat:[160,440],dur:[10,46],dep:[8,52],sup:[2,16],mkt:[2,6.5]};
 
 function mkSpark(parent,x,y,w,h,col,sw){
   const area=mk('path',{fill:col,'fill-opacity':.13,stroke:'none'},parent),line=mk('path',{fill:'none',stroke:col,'stroke-width':sw||2.5,'stroke-linecap':'round','stroke-linejoin':'round'},parent),dot=mk('circle',{r:(sw||2.5)+1.2,fill:col},parent);
@@ -842,7 +842,7 @@ function mkSpark(parent,x,y,w,h,col,sw){
 
 /* =============== step 14: workflow automation =============== */
 const PL=G(svg,13,13);
-const PD=[['Trigger','nightly · on merge',C.mute],['Plan','agents pick tasks',C.med],['Build','agents in a workspace',C.claude],['Test','write & run tests',C.low],['Darwin benchmark','measured gates',C.high],['Deploy','after review',C.vio]];
+const PD=[['Trigger','nightly · on merge',C.mute],['Plan','agents pick tasks',C.med],['Build','agents in a workspace',C.claude],['Test','write & tune tests',C.low],['Darwin benchmark','measured gates',C.high],['Deploy','after review',C.vio]];
 const PX=i=>262+i*142,PY=175;
 for(let i=0;i<5;i++)mk('path',{d:`M${PX(i)+62},${PY} L${PX(i+1)-62},${PY}`,fill:'none',stroke:'#5b6785','stroke-width':2,'stroke-dasharray':'4 4',class:'netflow'},PL);
 mk('path',{d:`M${PX(5)},${PY+30} C${PX(5)},${PY+95} ${PX(1)},${PY+95} ${PX(1)},${PY+30}`,fill:'none',stroke:C.mint,'stroke-width':2,'stroke-dasharray':'7 7',class:'netflow'},PL);
@@ -851,13 +851,14 @@ const pnodes=PD.map((d,i)=>{const r=mk('rect',{x:PX(i)-62,y:PY-29,width:124,heig
   T(PL,PX(i),PY-3,d[0],{size:12,w:800,a:'middle'});T(PL,PX(i),PY+14,d[1],{size:9,a:'middle',fill:C.mute,w:500});return r;});
 const tok=mk('circle',{r:7,fill:C.mint,style:'filter:drop-shadow(0 0 8px #6ee7c8)'},PL);
 const MC=G(svg,13,13);
-const mdef=[['TEST COVERAGE',C.low,'cov'],['P95 LATENCY',C.high,'lat'],['FEATURES PER RELEASE',C.med,'feat']];
+const mdef=[['TEST COVERAGE',C.low,'cov'],['P95 LATENCY',C.high,'lat'],['TEST SUITE DURATION',C.med,'dur']];
 const mcards=mdef.map((d,i)=>{const x=40+i*350,y=290;
   mk('rect',{x,y,width:320,height:250,rx:14,fill:'url(#dash)',stroke:d[1],'stroke-opacity':.6,'stroke-width':1.5},MC);
   T(MC,x+20,y+28,d[0],{size:10.5,w:800,ls:1.2,fill:d[1]});
   const val=T(MC,x+20,y+76,'',{size:38,w:800}),dl=T(MC,x+300,y+68,'',{size:13,w:800,a:'end',fill:d[1]});
   const sp=mkSpark(MC,x+20,y+108,280,100,d[1]);T(MC,x+20,y+232,'automated runs →',{size:9.5,fill:C.mute,w:500});
-  return {k:d[2],val,dl,sp};});
+  const ex=d[2]==='dur'?T(MC,x+300,y+232,'',{size:9.5,fill:C.med,w:700,a:'end'}):null;
+  return {k:d[2],val,dl,sp,ex};});
 T(MC,1060,562,'illustrative data',{size:9,a:'end',fill:'#5b6785',w:500});
 
 /* =============== step 15: beyond software =============== */
@@ -914,7 +915,7 @@ mk('path',{d:'M930,350 L944,350',stroke:C.mint,'stroke-width':2,'stroke-dasharra
 let step=0,t0=0,runs=0,lastNear=-1;
 const gd=[2,2,2,2],tokR=[842e3,214e3,398e3,521e3];
 const fmtT=n=>n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k';
-function paintMetrics(){mcards.forEach(c=>{const v=F[c.k](gd[0]);c.val.textContent=FMT[c.k](v);c.dl.textContent=DLT[c.k](v);c.sp.set(c.k,gd[0]);});}
+function paintMetrics(){mcards.forEach(c=>{const v=F[c.k](gd[0]);c.val.textContent=FMT[c.k](v);c.dl.textContent=DLT[c.k](v);c.sp.set(c.k,gd[0]);if(c.ex)c.ex.textContent='≈ '+Math.round(168/v)+' changes through the pipeline / day';});}
 function paintDomains(){dcards.forEach((c,i)=>{const g=gd[i+1],v=F[c.d.k](g);c.val.textContent=FMT[c.d.k](v);c.dl.textContent=DLT[c.d.k](v);c.sp.set(c.d.k,g);
   c.gl.textContent='Darwin · generation '+g;c.hv.textContent='harness v'+(g+1);});}
 function paintDash(){let tot=0;rows.forEach((r,i)=>{const g=gd[i],v=F[r.d.k](g);r.val.textContent=FMT[r.d.k](v);r.dl.textContent=DLT[r.d.k](v);r.sp.set(r.d.k,g);r.tk.textContent=fmtT(tokR[i]);tot+=tokR[i];
