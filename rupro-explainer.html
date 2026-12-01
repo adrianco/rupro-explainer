@@ -139,7 +139,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <div class="count"><b id="cnt">0</b><span id="cl">connections<br>you maintain</span></div>
   </header>
 
-  <main class="stage"><svg id="svg" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of a developer's tools, accounts, machines and devices"></svg><svg id="svg2" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro: sandboxed workspaces, a central dashboard, networked hosts and a mobile app"></svg><svg id="svg3" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of Meta-LLM routing, per-repo MetaHarness and the Darwin and Flywheel loop"></svg><button id="ovb" class="ovb" type="button">⤢ Overview</button><svg id="svg5" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Capability guide diagrams"></svg><svg id="svg4" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro workflow automation, reusable workflows and one dashboard"></svg></main>
+  <main class="stage"><svg id="svg" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of a developer's tools, accounts, machines and devices"></svg><svg id="svg2" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro: sandboxed workspaces, a central dashboard, networked hosts and a mobile app"></svg><svg id="svg3" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of Meta-LLM setup help and routing, per-repo MetaHarness and the Darwin and Flywheel loop"></svg><button id="ovb" class="ovb" type="button">⤢ Overview</button><svg id="svg5" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Capability guide diagrams"></svg><svg id="svg4" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro workflow automation, reusable workflows and one dashboard"></svg></main>
 
   <div class="caps">
     <p class="cap"><span class="n">1 / 36</span><b>A developer, a laptop, Claude, and a project on GitHub.</b><small>This is how most people picture it: one person, one agent, one repo.</small></p>
@@ -152,7 +152,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <p class="cap"><span class="n">8 / 36</span><b>Work in several workspaces at once, and see everything in one dashboard.</b><small>Agents in both workspaces run concurrently; moving between them is a click. The central dashboard tracks token use and activity across all of it.</small></p>
     <p class="cap"><span class="n">9 / 36</span><b>Add the other machines, including a RuOS cloud desktop.</b><small>The Home PC (Hermes) and the Mac mini (home-automation AI) each run ruPro and are paired with the laptop. RuOS is a separate product: your own cloud desktops where ruflo swarm agents can run, shown alongside your other hosts.</small></p>
     <p class="cap"><span class="n">10 / 36</span><b>Add the ruPro mobile app: the same views, in your pocket.</b><small>The dashboard and workspaces on the phone — one app instead of five, and a developer who can stop worrying.</small></p>
-    <p class="cap"><span class="n">11 / 36</span><b>Meta-LLM routes every request to the right model, automatically — an illustrative ~70% cheaper.</b><small>Requests from all your workspaces go through Meta-LLM to an OpenRouter account. Easy work goes to cheaper models and lower effort, hard work to the strongest: you pay less per token and use fewer tokens. A fixed configuration built on MetaHarness.</small></p>
+    <p class="cap"><span class="n">11 / 36</span><b>Meta-LLM helps you set up today, and next routes every request to the right model — an illustrative ~70% cheaper.</b><small>Today it powers Getting Started: describe your goal and get a setup plan you review step by step, under a monthly spending limit. Next, requests from all your workspaces go through Meta-LLM to an OpenRouter account: easy work to cheaper models and lower effort, hard work to the strongest.</small></p>
     <p class="cap"><span class="n">12 / 36</span><b>MetaHarness replaces the fixed config: every repo gets its own.</b><small>Each repo defines its own levels, effort settings and which models they route to — one repo may use four levels including a local model, another only two — instead of one setting for everything.</small></p>
     <p class="cap"><span class="n">13 / 36</span><b>Freeze the model, evolve the harness.</b><small>MetaHarness proposes changes to a repo’s harness and measures each one with a Darwin benchmark — gates and replay. Only changes that prove lift are promoted, after independent review. The model stays fixed.</small></p>
     <p class="cap"><span class="n">14 / 36</span><b>Workflow automation: repeatable runs that measure what improved.</b><small>Automated workflows run on a trigger — nightly or on merge. Agents plan, build and test in a workspace, a benchmark scores the result against the repo’s goals, and reviewed changes ship. Illustrative metrics: coverage rising, latency falling, and a faster test suite so more, smaller changes flow through the pipeline.</small></p>
@@ -668,7 +668,7 @@ const cfg=T(RT,480,351,'fixed configuration',{size:10,a:'middle',fill:C.mint,w:7
 
 const OR=G(svg,10,10);
 mk('rect',{x:690,y:130,width:380,height:270,rx:16,fill:'#0c1326',stroke:'#3a5a8a','stroke-dasharray':'7 6','stroke-width':1.5},OR);
-T(OR,706,153,'OPENROUTER ACCOUNT',{size:10.5,w:800,ls:1.4,fill:'#9fb8e8'});
+T(OR,706,153,'NEXT · ROUTING VIA AN OPENROUTER ACCOUNT',{size:10.5,w:800,ls:1.4,fill:'#9fb8e8'});
 const laneDef=[['LOW','cheap model · 0.12× price'],['MEDIUM','mid model · 0.4× price'],['HIGH','frontier · full price']];
 const lanes=laneDef.map((d,l)=>{const y=LY[l]-29,col=TIER[l];
   const box=mk('rect',{x:706,y,width:348,height:58,rx:10,fill:'#121a30',stroke:col,'stroke-width':1.5,style:'transition:fill .4s'},OR);
@@ -678,6 +678,25 @@ const lanes=laneDef.map((d,l)=>{const y=LY[l]-29,col=TIER[l];
   const n=T(OR,1042,y+31,'0',{size:19,w:800,a:'end'});T(OR,1042,y+47,'requests',{size:8.5,a:'end',fill:C.mute,w:500});
   return {box,f,n};});
 const PG=G(svg,10,10);
+
+/* ---------- today: Getting Started assistant asks Meta-LLM for a reviewable setup plan (step 10) ---------- */
+const GS=G(svg,10,10);
+mk('path',{d:'M182,96 C210,96 215,76 240,76',fill:'none',stroke:'#3a5a8a','stroke-width':1.5,'stroke-dasharray':'4 4'},GS);
+mk('rect',{x:240,y:36,width:830,height:82,rx:14,fill:'#0f1830',stroke:C.mint,'stroke-opacity':.55,'stroke-width':1.5},GS);
+mk('rect',{x:254,y:46,width:168,height:18,rx:9,fill:C.mint,'fill-opacity':.16,stroke:C.mint},GS);
+T(GS,338,59,'TODAY · GETTING STARTED',{size:9.5,w:800,a:'middle',fill:C.mint,ls:1});
+const gsGoalTxt='❯ a support assistant from my GitHub project';
+const gsGoal=T(GS,256,88,'',{size:10,mono:1,fill:'#dbe5ff',w:500});
+mk('path',{d:'M528,84 L546,84',stroke:'#3a5a8a','stroke-width':1.5},GS);
+const gsML=mk('rect',{x:550,y:71,width:82,height:26,rx:13,fill:'#121a30',stroke:C.mint,'stroke-width':1.5},GS);
+T(GS,591,88,'Meta-LLM',{size:10.5,w:800,a:'middle',fill:C.mint});
+mk('path',{d:'M636,84 L652,84',stroke:'#3a5a8a','stroke-width':1.5},GS);
+const gsSteps=['Import a GitHub repo','Create a workspace','Choose your agents'].map((n,i)=>{const x=656+i*138,g=mk('g',{style:'transition:opacity .4s'},GS);
+  mk('rect',{x,y:71,width:132,height:26,rx:8,fill:'#121a30',stroke:C.med,'stroke-width':1.3},g);
+  mk('circle',{cx:x+13,cy:84,r:7,fill:C.med,'fill-opacity':.25,stroke:C.med},g);T(g,x+13,87.5,String(i+1),{size:8.5,w:800,a:'middle',fill:C.med});
+  T(g,x+25,88,n,{size:9.5,w:600,fill:'#dbe5ff'});return g;});
+T(GS,256,110,'only your typed goal is sent · monthly spending limit',{size:9,fill:C.mute,w:500});
+T(GS,1062,110,'suggestions only · each opens for your review · nothing runs',{size:9,a:'end',fill:C.mute,w:500});
 
 const MT=G(svg,10,10);
 T(MT,30,452,'RELATIVE COST  (illustrative)',{size:10,w:800,ls:1.2,fill:C.mute});
@@ -753,7 +772,7 @@ setInterval(()=>{if(step!==11)return;const m=MH[Math.floor(Math.random()*4)];let
   const el=mk('circle',{r:5,fill:'#dbe5ff',style:'filter:drop-shadow(0 0 5px #9fb8ff)'},PG2);parts2.push({el,m,k,t0:performance.now(),dur:950});},320);
 
 function setHeader(){
-  const [k,t]=[['Meta-LLM','Cheaper models, fewer tokens'],['MetaHarness','Every repo gets its own routing'],['Darwin · Flywheel','Evolve the harness, not the model']][step-10];
+  const [k,t]=[['Meta-LLM','Setup help now, cheaper models next'],['MetaHarness','Every repo gets its own routing'],['Darwin · Flywheel','Evolve the harness, not the model']][step-10];
   document.getElementById('kick').textContent=k;document.getElementById('ttl').textContent=t;
 }
 const rel=g=>.70+.30*Math.exp(-g/3);
@@ -761,6 +780,9 @@ function savings(){return step===10?100-cost(DEF)*100:step===11?100-meanCost*100
 function frame(now){requestAnimationFrame(frame);if(step<10||step>12)return;
   const txt=mn(savings()),cn=document.getElementById('cnt');if(cn.textContent!==txt){cn.textContent=txt;document.getElementById('cl').innerHTML='cost vs all-high<br>(illustrative)';}
   if(step===10){
+    const ph=(now/1000)%7;gsGoal.textContent=gsGoalTxt.slice(0,Math.ceil(Math.min(1,ph/1.6)*gsGoalTxt.length));
+    gsML.style.filter=ph>1.8&&ph<2.6?'drop-shadow(0 0 8px #6ee7c8)':'none';
+    gsSteps.forEach((g,i)=>g.style.opacity=ph>2.6+i*.5?1:.12);
     scan.setAttribute('y',200+((Math.sin(now/500)+1)/2)*130);
     for(let i=parts.length-1;i>=0;i--){const p=parts[i],u=(now-p.t0)/p.dur;
       if(u>=1){lane.n[p.l]++;lane.tok[p.l]+=P[p.l]*TF[p.l];p.el.remove();parts.splice(i,1);
@@ -1517,7 +1539,7 @@ const FULL=[0,0,1100,580];
 const CAM=[
  {w:400,t:[515],cy:270}, {w:560,follow:1}, {w:560,follow:1}, {w:560,t:[810]}, {w:560,t:[620]},
  {full:1}, {w:560,t:[300]}, {w:560,t:[300,800]}, {w:560,t:[300,800]}, {w:560,t:[560,820]},
- {w:560,t:[290,800]}, {w:560,t:[290,790]}, {w:560,t:[330,835]}, {w:520,t:[290,560,830]}, {w:400,t:[200,550,900],cy:345},
+ {w:560,t:[290,560,800]}, {w:560,t:[290,790]}, {w:560,t:[330,835]}, {w:520,t:[290,560,830]}, {w:400,t:[200,550,900],cy:345},
  {w:560,t:[300,700,1000]}, {w:560,t:[300,800]}, {w:560,t:[300,800]}, {w:560,t:[300,800]}, {w:400,t:[200,550,900]},
  {w:560,t:[300,800]}, {w:560,t:[300,760]}, {w:560,t:[300,640,860]}, {w:400,t:[200,550,900]}, {w:560,t:[300,800]},
  {w:560,t:[300,850]}, {w:400,t:[200,550,900]}, {w:560,t:[300,800]}, {w:560,t:[330,880]}, {w:520,t:[260,600,920]},
