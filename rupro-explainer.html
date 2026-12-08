@@ -148,17 +148,17 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <p class="cap"><span class="n">4 / 36</span><b>Add a home PC with a GPU running Hermes, and a Mac mini running home-automation AI projects.</b><small>More machines to reach over SSH, each with its own setup.</small></p>
     <p class="cap"><span class="n">5 / 36</span><b>Add an iPhone next to the laptop, and a cloud instance: GitHub Codespaces.</b><small>The developer now works from both devices. The phone’s Claude, Codex, GitHub, SSH and Hermes apps, and the Codespace, are each another separate connection to a separate place.</small></p>
     <p class="cap"><span class="n">6 / 36</span><b>That’s the picture before ruPro.</b><small>It works, but every line is something you set up, remember and switch by hand. Nothing here knows about anything else. The only thing connecting it all is the developer’s head.</small></p>
-    <p class="cap"><span class="n">7 / 36</span><b>Now ruPro: one tool on the laptop, with a sandboxed workspace for each context.</b><small>Claude Code and Codex run inside ruPro. Each workspace is configured with its own repos, accounts and tools — work and home no longer bleed together, and there are no logins to switch.</small></p>
-    <p class="cap"><span class="n">8 / 36</span><b>Work in several workspaces at once, and see everything in one dashboard.</b><small>Agents in both workspaces run concurrently; moving between them is a click. The central dashboard tracks token use and activity across all of it.</small></p>
-    <p class="cap"><span class="n">9 / 36</span><b>Add the other machines, including a RuOS cloud desktop.</b><small>The Home PC (Hermes) and the Mac mini (home-automation AI) each run ruPro and are paired with the laptop. RuOS is a separate product: your own cloud desktops where ruflo swarm agents can run, shown alongside your other hosts.</small></p>
-    <p class="cap"><span class="n">10 / 36</span><b>Add the ruPro mobile app: the same views, in your pocket.</b><small>The dashboard and workspaces on the phone — one app instead of five, and a developer who can stop worrying.</small></p>
-    <p class="cap"><span class="n">11 / 36</span><b>Meta-LLM helps you set up today, and next routes every request to the right model — an illustrative ~70% cheaper.</b><small>Today it powers Getting Started: describe your goal and get a setup plan you review step by step, under a monthly spending limit. Next, requests from all your workspaces go through Meta-LLM to an OpenRouter account: easy work to cheaper models and lower effort, hard work to the strongest.</small></p>
-    <p class="cap"><span class="n">12 / 36</span><b>MetaHarness replaces the fixed config: every repo gets its own.</b><small>Each repo defines its own levels, effort settings and which models they route to — one repo may use four levels including a local model, another only two — instead of one setting for everything.</small></p>
-    <p class="cap"><span class="n">13 / 36</span><b>Freeze the model, evolve the harness.</b><small>MetaHarness proposes changes to a repo’s harness and measures each one with a Darwin benchmark — gates and replay. Only changes that prove lift are promoted, after independent review. The model stays fixed.</small></p>
-    <p class="cap"><span class="n">14 / 36</span><b>Workflow automation: repeatable runs that measure what improved.</b><small>Automated workflows run on a trigger — nightly or on merge. Agents plan, build and test in a workspace, a benchmark scores the result against the repo’s goals, and reviewed changes ship. Illustrative metrics: coverage rising, latency falling, and a faster test suite so more, smaller changes flow through the pipeline.</small></p>
+    <p class="cap"><span class="n">7 / 36</span><b>Now ruPro: one tool on the laptop, with a sandboxed workspace for each context.</b><small>Claude Code and Codex run inside ruPro, each with its own browser sign-in — no API keys to paste. Each workspace is configured with its own repos, accounts and tools — work and home no longer bleed together, and there are no logins to switch. Getting Started walks you through setup as one checklist, and Quick setups apply a ready-made ruFlo setup you can undo.</small></p>
+    <p class="cap"><span class="n">8 / 36</span><b>Work in several workspaces at once, and see everything in one dashboard.</b><small>Agents in both workspaces run concurrently; moving between them is a click. The central dashboard tracks token use and activity across all of it, and agents can customize each workspace’s dashboard.</small></p>
+    <p class="cap"><span class="n">9 / 36</span><b>Add the other machines, including a ruOS cloud desktop.</b><small>The Home PC (Hermes) and the Mac mini (home-automation AI) each run ruPro and are paired with the laptop. ruOS is a separate product: your own cloud desktops where ruFlo swarm agents can run, shown alongside your other hosts.</small></p>
+    <p class="cap"><span class="n">10 / 36</span><b>Coming soon: the ruPro mobile app — the same views, in your pocket.</b><small>ruPro Mobile for iPhone and iPad pairs with your ruPro host: the dashboard and workspaces on the phone — one app instead of five, and a developer who can stop worrying. It follows the Mac preview.</small></p>
+    <p class="cap"><span class="n">11 / 36</span><b>Meta-LLM helps you set up today, and routes each request to the lightest model that can do it.</b><small>Today it powers Getting Started: describe your goal and get a setup plan you review step by step, under a monthly spending limit. Each request starts on the lightest capable tier and escalates only if needed, and every response carries a receipt showing which tier served it and why. Next, requests from all your workspaces route the same way.</small></p>
+    <p class="cap"><span class="n">12 / 36</span><b>MetaHarness replaces the fixed config: every repo gets its own.</b><small>Each repo defines its own levels, effort settings and which models they route to — one repo may use four levels including a local model, another only two — instead of one setting for everything. Measured on retort: a MetaHarness router passed all 26 coding runs (13 languages × 2 tasks) for 84–88% less than Claude Opus 5.5, though more slowly. In ruPro today you can score a harness and get recommendations.</small></p>
+    <p class="cap"><span class="n">13 / 36</span><b>Next: freeze the model, evolve the harness.</b><small>MetaHarness will propose changes to a repo’s harness and measure each one with a Darwin benchmark — gates and replay. Only changes that prove lift are promoted, after independent review. The model stays fixed. This loop isn’t running in ruPro yet.</small></p>
+    <p class="cap"><span class="n">14 / 36</span><b>Workflow automation: repeatable runs that measure what improved.</b><small>Automated workflows run on a trigger — nightly or on merge. Agents plan, build and test in a workspace (automations run today), next a benchmark scores the result against the repo’s goals, and reviewed changes ship. Illustrative metrics: coverage rising, latency falling, and a faster test suite so more, smaller changes flow through the pipeline.</small></p>
     <p class="cap"><span class="n">15 / 36</span><b>ruPro isn’t only for software: the same pattern fits many industries.</b><small>Software delivery, retail operations (stock exceptions and replenishment) and media production (briefs, edits and publication approvals — here, adding translated languages) are three of the industry dashboards in the public demo. Each gets its own workspace, tools, goal metric and benchmark, with a human in the review loop.</small></p>
-    <p class="cap"><span class="n">16 / 36</span><b>Every workflow reports to the one dashboard — and to your phone.</b><small>Software delivery, retail operations and media production side by side: outcomes, trends, tokens and cost in a single view.</small></p>
-    <p class="cap"><span class="n">17 / 36</span><b>The problem: Ruv has built more than anyone can keep up with.</b><small>208 original repos, 205,000+ stars, 12,600+ followers, and #21 on GitHub’s trending developers the day this was written. Take decision models: many developers know Jev (typesafe.ai), but fewer know RuVector (created November 2025; local decision gates documented by February 2026). Jev launched on 15 September 2026; six days later RuVector published a Jev-compatible local API.</small></p>
+    <p class="cap"><span class="n">16 / 36</span><b>Every workflow reports to the one dashboard — and, soon, to your phone.</b><small>Software delivery, retail operations and media production side by side: outcomes, trends, tokens and cost in a single view.</small></p>
+    <p class="cap"><span class="n">17 / 36</span><b>The problem: Ruv has built more than anyone can keep up with.</b><small>208 original repos, 205,000+ stars, 12,600+ followers, and #21 on GitHub’s trending developers the day this was written. Take decision models: many developers know Jev (typesafe.ai), but fewer know RuVector (created November 2025; local decision gates documented by February 2026). Jev launched on 15 September 2026; six days later RuVector published a Jev-compatible local API. Ruv often ships first: claude-flow, now ruFlo, ran swarms of Claude Code agents with shared memory in June 2025; Claude Code added subagents six weeks later.</small></p>
     <p class="cap"><span class="n">18 / 36</span><b>RuView: Ruv’s most popular repo connects AI to the physical world.</b><small>105,000+ stars. It turns radio signals — WiFi channel state, signal strength, mmWave radar — into presence, movement, breathing and heart rate with no camera, and plugs into Home Assistant, Apple Home, Google Home and Alexa. Another capability that’s easy to miss among 208 repos.</small></p>
     <p class="cap"><span class="n">19 / 36</span><b>RuvNet Brain: your AI answers from rUv’s real source, not from memory.</b><small>One offline brain on your machine indexes 210+ RuvNet repos. Ask a question and it retrieves the exact source, cites the file and verifies the passage exists — or honestly says it doesn’t know.</small></p>
     <p class="cap"><span class="n">20 / 36</span><b>It works while you build: advice, write gates and shared memory.</b><small>It spots better RuvNet engines as you work, blocks ungrounded code before it lands, and lets Claude Code, Codex and Antigravity share what they learn through local AgentDB memory.</small></p>
@@ -177,7 +177,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <p class="cap"><span class="n">33 / 36</span><b>Schedules that outlive a session, and the guardrails around them.</b><small>In-session schedules end with the session and recurring ones expire after 7 days; a cloud routine or an OS scheduler makes them persistent. A cache-aware loop wakes at 270 s, and a per-session cap keeps workers bounded.</small></p>
     <p class="cap"><span class="n">34 / 36</span><b>Spending limits: one shared ledger, one cap.</b><small>Per-process trackers each see a small bill, so no cap holds across a fleet of agents. A shared ledger records every charge in one database and enforces the cap across all of them.</small></p>
     <p class="cap"><span class="n">35 / 36</span><b>Governance: approvals, limits and an audit trail.</b><small>Sensitive actions wait for approval, a monthly spending limit stops admitted work at the cap, and every decision lands in an audit log.</small></p>
-    <p class="cap"><span class="n">36 / 36</span><b>Learn more, try the demo, sign up.</b><small>Visit cognitum.one/rupro for the ruPro early-access overview, play with the ruPro desktop demo at pro.cognitum.one, and join the waitlist on the same page for product updates, availability and plan details. Enterprises can talk to Cognitum there too.</small></p>
+    <p class="cap"><span class="n">36 / 36</span><b>Learn more, try the demo, buy or download.</b><small>Visit cognitum.one/rupro for the ruPro overview, play with the ruPro desktop demo at pro.cognitum.one, and buy or download ruPro on the same page: the preview runs on Macs with Apple Silicon. Enterprises can talk to Cognitum there too.</small></p>
   </div>
 
   <footer>
@@ -444,8 +444,8 @@ edge('M985,350 L985,320',C.mini,8,{w:2.5});                       // mini -> das
 edge('M530,430 L690,430',C.mint,8);                               // laptop <-> PC
 edge('M360,462 Q640,615 985,500',C.mint,8);                       // laptop <-> mini
 edge('M880,440 L890,440',C.mint,8);                               // PC <-> mini
-edge('M185,462 L185,476',C.mint,8,{w:2.5});                       // laptop <-> RuOS
-edge('M700,322 Q520,480 350,526',C.cloud,8);                      // dashboard manages RuOS
+edge('M185,462 L185,476',C.mint,8,{w:2.5});                       // laptop <-> ruOS
+edge('M700,322 Q520,480 350,526',C.cloud,8);                      // dashboard manages ruOS
 edge('M656,255 L690,255',C.mint,9);                               // phone -> dashboard
 const lab=(x,y,s,at,col)=>reg(T(svg,x,y,s,{size:9.5,a:'middle',fill:col||C.mute,w:600}),at);
 lab(760,562,'networked hosts · reporting to one dashboard',8);
@@ -463,7 +463,7 @@ T(LP,508,179,'this laptop',{size:9.5,a:'end',fill:C.mute,w:500});
 function side(y,col,label,at,parent){const g=G(parent||LP,at);mk('rect',{x:28,y,width:70,height:22,rx:6,fill:col,'fill-opacity':.13},g);mk('circle',{cx:38,cy:y+11,r:3.5,fill:col},g);T(g,46,y+15,label,{size:10});return g;}
 T(LP,30,208,'WORKSPACES',{size:8,fill:C.mute,ls:1});
 side(214,C.work,'Work',null);side(240,C.home,'Home',null);
-const sh=G(LP,8);T(sh,30,284,'HOSTS',{size:8,fill:C.mute,ls:1});side(292,C.pc,'Home PC',null,sh);side(318,C.mini,'Mac mini',null,sh);side(344,C.cloud,'RuOS',null,sh);
+const sh=G(LP,8);T(sh,30,284,'HOSTS',{size:8,fill:C.mute,ls:1});side(292,C.pc,'Home PC',null,sh);side(318,C.mini,'Mac mini',null,sh);side(344,C.cloud,'ruOS',null,sh);
 reg(sh,8);
 const sd=G(LP,7);mk('rect',{x:28,y:384,width:70,height:22,rx:6,fill:C.mint,'fill-opacity':.13},sd);
 [0,1,2].forEach(i=>mk('rect',{x:35+i*5,y:398-(i+1)*3-1,width:3,height:(i+1)*3+1,fill:C.mint},sd));T(sd,52,399,'Dashboard',{size:9.5});
@@ -515,7 +515,7 @@ function ruos(){const x=20,y=476,w=330,col=C.cloud,g=G(svg,8);
   mk('rect',{x,y,width:w,height:96,rx:12,fill:'#0a1020',stroke:col,'stroke-width':1.5,'stroke-opacity':.85},g);
   mk('rect',{x,y,width:w,height:24,rx:12,fill:'#111a30'},g);mk('rect',{x,y:y+12,width:w,height:12,fill:'#111a30'},g);
   [['#ff6b6b',14],['#ffd166',26],['#6ee7c8',38]].forEach(d=>mk('circle',{cx:x+d[1],cy:y+12,r:3.2,fill:d[0]},g));
-  T(g,x+52,y+15.5,'RuOS · cloud runtime',{size:10,w:800,fill:C.mint});sicon(g,'cloud',x+w-20,y+12,col,.8);
+  T(g,x+52,y+15.5,'ruOS · cloud runtime',{size:10,w:800,fill:C.mint});sicon(g,'cloud',x+w-20,y+12,col,.8);
   mk('rect',{x:x+10,y:y+31,width:140,height:20,rx:10,fill:col,'fill-opacity':.16,stroke:col,'stroke-dasharray':'4 3'},g);T(g,x+80,y+44.5,'RUFLO SWARM AGENTS',{size:8.5,w:800,a:'middle',fill:col,ls:.5});
   T(g,x+w-10,y+45,'shown with your other hosts',{size:9.5,a:'end',fill:C.mint,w:700});
   let cx=x+10;['swarms','agents','MCP'].forEach(c=>{const cw=14+c.length*5.6;mk('rect',{x:cx,y:y+57,width:cw,height:16,rx:8,fill:'#1a2440'},g);T(g,cx+cw/2,y+68.5,c,{size:9,a:'middle',fill:'#c3cdea',w:500});cx+=cw+5;});
@@ -532,7 +532,7 @@ T(DB,706,64,'DASHBOARD',{size:11,w:800,ls:1.6,fill:C.mint});T(DB,818,64,'all wor
 mk('circle',{cx:1046,cy:60,r:3.5,fill:'#6ee7c8',class:'pulse'},DB);T(DB,1058,64,'live',{size:10,fill:C.mute,w:500});
 const tokNum=T(DB,706,106,'0',{size:34,w:800});T(DB,706,122,'tokens today',{size:10.5,fill:C.mute,w:500});
 const agNum=T(DB,1064,106,'0',{size:26,w:800,a:'end'});T(DB,1064,122,'agents running',{size:10.5,fill:C.mute,w:500,a:'end'});
-const rowDef=[['Work · laptop',C.work,7],['Home · laptop',C.home,7],['Hermes · Home PC',C.pc,8],['Automation · Mac mini',C.mini,8],['ruflo · RuOS cloud',C.cloud,8]];
+const rowDef=[['Work · laptop',C.work,7],['Home · laptop',C.home,7],['Hermes · Home PC',C.pc,8],['Automation · Mac mini',C.mini,8],['ruflo · ruOS cloud',C.cloud,8]];
 const rows=rowDef.map((r,i)=>{const y=142+i*21,g=G(DB,r[2]>7?r[2]:null);T(g,706,y+10,r[0],{size:10.5,fill:'#c3cdea',w:500});
   mk('rect',{x:836,y:y+2,width:170,height:10,rx:5,fill:'#1a2440'},g);const f=mk('rect',{x:836,y:y+2,width:0,height:10,rx:5,fill:r[1]},g);
   const v=T(g,1064,y+11,'',{size:10.5,a:'end',w:700});return {f,v};});
@@ -548,11 +548,12 @@ mk('rect',{x:583,y:206,width:34,height:10,rx:5,fill:'#05080f'},PH);mk('rect',{x:
 const PC=mk('g',{'clip-path':'url(#pscr)'},PH);
 T(PC,600,232,'ruPro',{size:10,w:800,a:'middle',fill:C.mint,ls:.5});
 T(PC,558,246,'TOKENS TODAY',{size:7,fill:C.mute,ls:.8});const pNum=T(PC,558,266,'0',{size:17,w:800});
-const pRows=[['Work',C.work],['Home',C.home],['Hermes',C.pc],['Mini',C.mini],['RuOS',C.cloud]].map((r,i)=>{const y=274+i*13;T(PC,558,y+7,r[0],{size:7.5,fill:C.mute,w:500});
+const pRows=[['Work',C.work],['Home',C.home],['Hermes',C.pc],['Mini',C.mini],['ruOS',C.cloud]].map((r,i)=>{const y=274+i*13;T(PC,558,y+7,r[0],{size:7.5,fill:C.mute,w:500});
   mk('rect',{x:590,y:y+2,width:52,height:5,rx:2.5,fill:'#1a2440'},PC);return mk('rect',{x:590,y:y+2,width:0,height:5,rx:2.5,fill:r[1]},PC);});
 mk('line',{x1:558,y1:340,x2:642,y2:340,stroke:'#26314a'},PC);
 mk('circle',{cx:560,cy:352,r:3,fill:'#6ee7c8',class:'pulse'},PC);const pAg=T(PC,568,355,'',{size:8,w:600});
 const pAct=T(PC,558,376,'',{size:7,mono:1,fill:C.mute,w:400});
+mk('rect',{x:552,y:414,width:96,height:18,rx:9,fill:'#ffb86b','fill-opacity':.16,stroke:'#ffb86b'},PH);T(PH,600,426.5,'COMING SOON',{size:8.5,w:800,a:'middle',fill:'#ffb86b',ls:1});
 
 /* ---------- developer ---------- */
 const DV=G(svg,6,{transform:'translate(560,66)'});const dev=H.buildDev(DV);
@@ -573,8 +574,8 @@ const evts={work:[['Work','claude · edited limit.ts'],['Work','codex · tests p
  home:[['Home','codex · opened PR #41'],['Home','claude · committed fix'],['Home','codex · deps bumped']],
  pc:[['Home PC','hermes · batch complete'],['Home PC','hermes · model loaded']],
  mini:[['Mac mini','agent · scene routine updated'],['Mac mini','agent · rule deployed']],
- ruos:[['RuOS','ruflo · swarm started'],['RuOS','ruflo · batch complete']]};
-const colOf={Work:C.work,Home:C.home,'Home PC':C.pc,'Mac mini':C.mini,RuOS:C.cloud};
+ ruos:[['ruOS','ruflo · swarm started'],['ruOS','ruflo · batch complete']]};
+const colOf={Work:C.work,Home:C.home,'Home PC':C.pc,'Mac mini':C.mini,ruOS:C.cloud};
 const feedBuf=[];
 const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k';
 const active=()=>step>=8?['work','home','pc','mini','ruos']:step>=7?['work','home']:[];
@@ -668,7 +669,7 @@ const cfg=T(RT,480,351,'fixed configuration',{size:10,a:'middle',fill:C.mint,w:7
 
 const OR=G(svg,10,10);
 mk('rect',{x:690,y:130,width:380,height:270,rx:16,fill:'#0c1326',stroke:'#3a5a8a','stroke-dasharray':'7 6','stroke-width':1.5},OR);
-T(OR,706,153,'NEXT · ROUTING VIA AN OPENROUTER ACCOUNT',{size:10.5,w:800,ls:1.4,fill:'#9fb8e8'});
+T(OR,706,153,'NEXT · EVERY WORKSPACE ROUTED BY DIFFICULTY',{size:10.5,w:800,ls:1.4,fill:'#9fb8e8'});
 const laneDef=[['LOW','cheap model · 0.12× price'],['MEDIUM','mid model · 0.4× price'],['HIGH','frontier · full price']];
 const lanes=laneDef.map((d,l)=>{const y=LY[l]-29,col=TIER[l];
   const box=mk('rect',{x:706,y,width:348,height:58,rx:10,fill:'#121a30',stroke:col,'stroke-width':1.5,style:'transition:fill .4s'},OR);
@@ -699,12 +700,12 @@ T(GS,256,110,'only your typed goal is sent · monthly spending limit',{size:9,fi
 T(GS,1062,110,'suggestions only · each opens for your review · nothing runs',{size:9,a:'end',fill:C.mute,w:500});
 
 const MT=G(svg,10,10);
-T(MT,30,452,'RELATIVE COST  (illustrative)',{size:10,w:800,ls:1.2,fill:C.mute});
+T(MT,30,452,'WHERE A ROUTING SAVING COMES FROM  (illustrative, not measured)',{size:10,w:800,ls:1.2,fill:C.mute});
 const mrows=[['All requests on the high tier',C.high],['+ cheaper models for easier work',C.med],['+ fewer tokens (lower effort levels)',C.mint]].map((r,i)=>{const y=470+i*28;
   T(MT,30,y+12.5,r[0],{size:11,fill:'#c3cdea',w:i===2?700:500});
   mk('rect',{x:300,y,width:500,height:16,rx:8,fill:'#1a2440'},MT);const f=mk('rect',{x:300,y,width:500,height:16,rx:8,fill:r[1]},MT);
-  const v=T(MT,812,y+12.5,'',{size:12,w:800,fill:r[1]});return {f,v};});
-const big=T(MT,960,512,'',{size:36,w:800,a:'middle',fill:C.mint});T(MT,960,532,'cost',{size:10,a:'middle',fill:C.mute,w:500});
+  return {f};});
+T(MT,960,500,'measured saving:',{size:10,a:'middle',fill:C.mute,w:500});T(MT,960,518,'see MetaHarness',{size:13,w:800,a:'middle',fill:C.mint});T(MT,960,534,'next step',{size:10,a:'middle',fill:C.mute,w:500});
 
 /* ---------- MetaHarness: each repo replaces the fixed config with its own levels, efforts, routing (step 11) ---------- */
 const VIO='#b59cff',PINK='#ff8fb1';
@@ -730,6 +731,7 @@ CFG.forEach((c,i)=>{const y0=148+i*104,g=G(svg,11,11),ch=c[1];
     T(g,cx+10,y0+66,x[1],{size:9.5,fill:'#aab6d6',w:500});return {r,cx:cx+cw/2};});
   MH.push({y0,chips,share:ch.map(x=>x[2])});});
 const PG2=G(svg,11,11);
+{const MB=G(svg,11,11);T(MB,30,572,'Measured · retort benchmark: routed by MetaHarness, 26/26 passed, $0.72 vs $6.26 (REST API) and $4.83 vs $29.66 (MCP server) for Claude Opus 5.5 · dev.to/adrianco_54 (4 Dec 2026) · per-repo ladders above are illustrative',{size:9,fill:C.mute,w:500});}
 
 /* ---------- project tag: MetaHarness (steps 12-13) ---------- */
 {const MHP=G(svg,11,12),nm='MetaHarness',u='github.com/ruvnet/metaharness',w=16+nm.length*6.6+14+u.length*5.7+8,x=1060-w;
@@ -743,7 +745,8 @@ const nodeDef=[[-90,'Harness','levels · effort · routing',C.mint],[0,'Candidat
 const nodes=nodeDef.map(d=>{const x=cx+Rr*Math.cos(d[0]*Math.PI/180),y=cy+Rr*Math.sin(d[0]*Math.PI/180);
   const r=mk('rect',{x:x-69,y:y-26,width:138,height:52,rx:12,fill:'#121a30',stroke:d[3],'stroke-width':1.6,style:'transition:stroke-width .3s,filter .3s'},LP);
   const t=T(LP,x,y-3,d[1],{size:12,w:800,a:'middle'});T(LP,x,y+14,d[2],{size:9.5,a:'middle',fill:C.mute,w:500});return {r,t,a:d[0],col:d[3]};});
-T(LP,cx,320,'Freeze the model,',{size:13,w:800,a:'middle',fill:C.mint});T(LP,cx,338,'evolve the harness',{size:13,w:800,a:'middle',fill:C.mint});T(LP,cx,354,'only what proves lift',{size:9.5,a:'middle',fill:C.mute,w:500});
+T(LP,cx,320,'Freeze the model,',{size:11,w:800,a:'middle',fill:C.mint});T(LP,cx,338,'evolve the harness',{size:11,w:800,a:'middle',fill:C.mint});T(LP,cx,354,'only what proves lift',{size:9.5,a:'middle',fill:C.mute,w:500});
+mk('rect',{x:cx-34,y:132,width:68,height:20,rx:10,fill:'#ffb86b','fill-opacity':.16,stroke:'#ffb86b'},LP);T(LP,cx,146,'NEXT',{size:9.5,w:800,a:'middle',fill:'#ffb86b',ls:1.2});
 T(LP,cx,386,'repo: work-api',{size:11,a:'middle',fill:'#c3cdea',w:600});const genT=T(LP,cx,404,'',{size:11,w:800,a:'middle',fill:C.mint});
 const tokn=mk('circle',{r:8,fill:C.mint,style:'filter:drop-shadow(0 0 8px #6ee7c8)'},LP);
 const CH=G(svg,12,99);
@@ -772,13 +775,13 @@ setInterval(()=>{if(step!==11)return;const m=MH[Math.floor(Math.random()*4)];let
   const el=mk('circle',{r:5,fill:'#dbe5ff',style:'filter:drop-shadow(0 0 5px #9fb8ff)'},PG2);parts2.push({el,m,k,t0:performance.now(),dur:950});},320);
 
 function setHeader(){
-  const [k,t]=[['Meta-LLM','Setup help now, cheaper models next'],['MetaHarness','Every repo gets its own routing'],['Darwin · Flywheel','Evolve the harness, not the model']][step-10];
+  const [k,t]=[['Meta-LLM','Setup help now, lightest model first'],['MetaHarness','Every repo gets its own routing'],['Darwin · Flywheel · next','Evolve the harness, not the model']][step-10];
   document.getElementById('kick').textContent=k;document.getElementById('ttl').textContent=t;
 }
 const rel=g=>.70+.30*Math.exp(-g/3);
-function savings(){return step===10?100-cost(DEF)*100:step===11?100-meanCost*100:100-meanCost*100*rel(gen);}
+const CNT={10:()=>['Light','model first,<br>escalates if needed'],11:()=>['−84%','vs Opus 5.5<br>measured · retort'],12:()=>[mn(100-meanCost*100*rel(gen)),'cost vs all-high<br>(illustrative)']};
 function frame(now){requestAnimationFrame(frame);if(step<10||step>12)return;
-  const txt=mn(savings()),cn=document.getElementById('cnt');if(cn.textContent!==txt){cn.textContent=txt;document.getElementById('cl').innerHTML='cost vs all-high<br>(illustrative)';}
+  const [txt,lbl]=CNT[step](),cn=document.getElementById('cnt');if(cn.textContent!==txt){cn.textContent=txt;document.getElementById('cl').innerHTML=lbl;}
   if(step===10){
     const ph=(now/1000)%7;gsGoal.textContent=gsGoalTxt.slice(0,Math.ceil(Math.min(1,ph/1.6)*gsGoalTxt.length));
     gsML.style.filter=ph>1.8&&ph<2.6?'drop-shadow(0 0 8px #6ee7c8)':'none';
@@ -792,8 +795,7 @@ function frame(now){requestAnimationFrame(frame);if(step<10||step>12)return;
       p.el.setAttribute('cx',pt.x);p.el.setAttribute('cy',pt.y);p.el.setAttribute('fill',u>=.5?TIER[p.l]:'#dbe5ff');p.el.setAttribute('r',u>=.45&&u<.55?7:5);}
     const mx=Math.max(1e-9,...lane.tok);lanes.forEach((ln,l)=>{ln.f.setAttribute('width',170*lane.tok[l]/mx);ln.n.textContent=lane.n[l];});
     const tg=[100,priceOnly(DEF)*100,cost(DEF)*100];
-    mrows.forEach((r,i)=>{meter[i]+=(tg[i]-meter[i])*.06;r.f.setAttribute('width',Math.max(0,500*meter[i]/100));r.v.textContent=Math.round(meter[i]);});
-    big.textContent=mn(100-meter[2]);
+    mrows.forEach((r,i)=>{meter[i]+=(tg[i]-meter[i])*.06;r.f.setAttribute('width',Math.max(0,500*meter[i]/100));});
   }else if(step===11){
     for(let i=parts2.length-1;i>=0;i--){const p=parts2[i],u=(now-p.t0)/p.dur;
       if(u>=1){const r=p.m.chips[p.k].r;r.setAttribute('fill-opacity',.5);setTimeout(()=>r.setAttribute('fill-opacity',.12),300);p.el.remove();parts2.splice(i,1);continue;}
@@ -1499,10 +1501,10 @@ const pill=(a,b)=>{const k=a+'|'+b,cn=document.getElementById('cnt');if(k===last
 (()=>{const S=35,g=G(svg,S,S);
   PROJ(g,[['Cognitum ruPro','cognitum.one/rupro'],['ruPro demo','pro.cognitum.one']]);
   T(g,550,118,'Visit cognitum.one/rupro',{size:34,w:800,a:'middle'});
-  T(g,550,146,'ruPro · early access · the agentic engineering platform',{size:12.5,a:'middle',fill:C.mute,w:600});
-  const CARDS=[['Learn more','cognitum.one/rupro','https://cognitum.one/rupro',['The early-access overview: one workspace','to plan, coordinate and review agentic','work across projects.'],C.mint,'star'],
+  T(g,550,146,'ruPro preview · the agentic engineering platform',{size:12.5,a:'middle',fill:C.mute,w:600});
+  const CARDS=[['Learn more','cognitum.one/rupro','https://cognitum.one/rupro',['The ruPro overview: one workspace','to plan, coordinate and review agentic','work across projects.'],C.mint,'star'],
                ['Play with the demo','pro.cognitum.one','https://pro.cognitum.one/',['The ruPro desktop demo, in your browser:','explore workspaces, dashboards and','automations with fictional data.'],C.blue,'term'],
-               ['Sign up for more info','cognitum.one/rupro','https://cognitum.one/rupro',['Join the waitlist for product updates,','availability and plan details when','they are ready.'],C.amber,'user']];
+               ['Buy or download','cognitum.one/rupro','https://cognitum.one/rupro',['Buy ruPro, or download the Mac','preview for Apple Silicon, from the','same page.'],C.amber,'user']];
   const cd=CARDS.map((c,i)=>{const x=40+i*350,y=184,a=mk('a',{href:c[2],target:'_blank',rel:'noopener noreferrer'},g);a.style.cursor='pointer';
     box(a,x,y,320,236,c[4],{r:16,so:.8});mk('circle',{cx:x+36,cy:y+40,r:22,fill:c[4],'fill-opacity':.16,stroke:c[4]},a);sicon(a,c[5],x+36,y+40,c[4],1.3);
     T(a,x+68,y+36,c[0],{size:18,w:800});T(a,x+68,y+56,'click to open',{size:9.5,fill:C.mute,w:500});
@@ -1518,7 +1520,7 @@ const pill=(a,b)=>{const k=a+'|'+b,cn=document.getElementById('cnt');if(k===last
 /* ---- wiring ---- */
 function frame(now){requestAnimationFrame(frame);if(step<16||step>35)return;const f=TL[step];if(f)f(Math.max(0,(now-t0)/1000),now);}
 requestAnimationFrame(frame);
-const HDR=[['The problem','More code than anyone can follow'],['RuView','AI meets the physical world'],['RuvNet Brain','Grounded in real source'],['RuvNet Brain','Advice, gates and shared memory'],['RuvNet Brain','A free guide to ruvnet’s open source'],['Guide · Memory','Agents that remember'],['Guide · Memory','Recall across sessions and agents'],['Guide · Swarms','Many agents, one goal'],['Guide · Swarms','A swarm at work'],['Guide · Plugins','Capabilities arrive as plugins'],['Guide · Plugins','Scoped, guarded, capped'],['Guide · Quality','Tests you can trust'],['Guide · Quality','A gate that reads evidence'],['Guide · Security','Scan everything untrusted'],['Guide · Security','Block, log, escalate, learn'],['Guide · Automations','Twelve background workers'],['Guide · Automations','Schedules that outlive a session'],['Guide · Governance','One ledger, one cap'],['Guide · Governance','Approvals and an audit trail'],['Next step','Learn more, try it, sign up']];
+const HDR=[['The problem','More code than anyone can follow'],['RuView','AI meets the physical world'],['RuvNet Brain','Grounded in real source'],['RuvNet Brain','Advice, gates and shared memory'],['RuvNet Brain','A free guide to ruvnet’s open source'],['Guide · Memory','Agents that remember'],['Guide · Memory','Recall across sessions and agents'],['Guide · Swarms','Many agents, one goal'],['Guide · Swarms','A swarm at work'],['Guide · Plugins','Capabilities arrive as plugins'],['Guide · Plugins','Scoped, guarded, capped'],['Guide · Quality','Tests you can trust'],['Guide · Quality','A gate that reads evidence'],['Guide · Security','Scan everything untrusted'],['Guide · Security','Block, log, escalate, learn'],['Guide · Automations','Twelve background workers'],['Guide · Automations','Schedules that outlive a session'],['Guide · Governance','One ledger, one cap'],['Guide · Governance','Approvals and an audit trail'],['Next step','Learn more, try it, buy']];
 const base=window.onStepB;
 window.onStepB=function(s){base&&base(s);const prev=step;step=s;svg.classList.toggle('hide',s<16);
   R.forEach(e=>e.classList.toggle('show',s>=+e.dataset.at&&s<=+e.dataset.until));
