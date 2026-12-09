@@ -1502,9 +1502,9 @@ const pill=(a,b)=>{const k=a+'|'+b,cn=document.getElementById('cnt');if(k===last
   PROJ(g,[['Cognitum ruPro','cognitum.one/rupro'],['ruPro demo','pro.cognitum.one']]);
   T(g,550,118,'Visit cognitum.one/rupro',{size:34,w:800,a:'middle'});
   T(g,550,146,'ruPro preview · the agentic engineering platform',{size:12.5,a:'middle',fill:C.mute,w:600});
-  const CARDS=[['Learn more','cognitum.one/rupro','https://cognitum.one/rupro',['The ruPro overview: one workspace','to plan, coordinate and review agentic','work across projects.'],C.mint,'star'],
-               ['Play with the demo','pro.cognitum.one','https://pro.cognitum.one/',['The ruPro desktop demo, in your browser:','explore workspaces, dashboards and','automations with fictional data.'],C.blue,'term'],
-               ['Download and buy','cognitum.one/rupro','https://cognitum.one/rupro',['Download the Mac preview for Apple','Silicon, then buy ruPro. Early bird:','up to 60% off until 31 Dec 2026.'],C.amber,'user']];
+  const CARDS=[['Learn more','cognitum.one/rupro','https://cognitum.one/rupro?utm_source=github&utm_medium=explainer&utm_campaign=rupro-explainer-learn',['The ruPro overview: one workspace','to plan, coordinate and review agentic','work across projects.'],C.mint,'star'],
+               ['Play with the demo','pro.cognitum.one','https://pro.cognitum.one/?utm_source=github&utm_medium=explainer&utm_campaign=rupro-explainer-demo',['The ruPro desktop demo, in your browser:','explore workspaces, dashboards and','automations with fictional data.'],C.blue,'term'],
+               ['Download and buy','cognitum.one/rupro','https://cognitum.one/rupro?utm_source=github&utm_medium=explainer&utm_campaign=rupro-explainer-buy',['Download the Mac preview for Apple','Silicon, then buy ruPro. Early bird:','up to 60% off until 31 Dec 2026.'],C.amber,'user']];
   const cd=CARDS.map((c,i)=>{const x=40+i*350,y=184,a=mk('a',{href:c[2],target:'_blank',rel:'noopener noreferrer'},g);a.style.cursor='pointer';
     box(a,x,y,320,236,c[4],{r:16,so:.8});mk('circle',{cx:x+36,cy:y+40,r:22,fill:c[4],'fill-opacity':.16,stroke:c[4]},a);sicon(a,c[5],x+36,y+40,c[4],1.3);
     T(a,x+68,y+36,c[0],{size:18,w:800});T(a,x+68,y+56,'click to open',{size:9.5,fill:C.mute,w:500});
