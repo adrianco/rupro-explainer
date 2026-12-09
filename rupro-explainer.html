@@ -20,6 +20,11 @@ header{padding:16px 0 10px;display:flex;justify-content:space-between;align-item
   border:1px solid #6ee7c855;background:#6ee7c812;border-radius:999px;padding:3px 12px}
 h1{margin:8px 0 0;font-size:clamp(24px,3.6vw,38px);line-height:1.1;letter-spacing:-.01em;
   background:linear-gradient(90deg,#fff,#a9c1ff 60%,#8fe9d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hr{display:flex;align-items:center;gap:14px}
+.cta{display:flex;gap:8px}
+.ctab{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;font:600 13px system-ui;color:var(--text);background:var(--panel2);border:1px solid #7aa2ff88;border-radius:999px;padding:7px 14px;transition:.2s}
+.ctab:hover{border-color:#7aa2ff;transform:translateY(-1px)}
+.ctab.buy{background:linear-gradient(180deg,#ffd09a,#ffb86b);color:#2a1600;border-color:#ffb86b;font-weight:700;box-shadow:0 6px 20px #ffb86b33}
 .count{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute);background:linear-gradient(180deg,#141c33,#0e1426);
   border:1px solid var(--line);border-radius:14px;padding:8px 16px;box-shadow:0 8px 30px #0006}
 .count b{display:block;color:#fff;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;transition:color .3s,transform .3s}
@@ -109,7 +114,11 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
 .ovb{display:none;position:absolute;right:10px;bottom:10px;z-index:5;background:#0f1730cc;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(max-width:700px) and (orientation:portrait){
   .app{padding:0 12px env(safe-area-inset-bottom,0px)}
-  header{padding:10px 0 8px;flex-wrap:nowrap;align-items:center;gap:8px}
+  header{padding:10px 0 8px;flex-wrap:wrap;align-items:center;gap:8px}
+  header>div:first-child{flex:1;min-width:0}
+  .hr{display:contents}
+  .cta{order:3;width:100%}
+  .ctab{flex:1;justify-content:center;padding:6px 10px;font-size:13px}
   h1{font-size:20px;margin-top:5px}
   .kicker{font-size:10px;padding:2px 9px;letter-spacing:.12em}
   .count{padding:5px 11px;gap:8px;font-size:10.5px;border-radius:12px}
@@ -136,7 +145,8 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
 <div class="app">
   <header>
     <div><span class="kicker" id="kick">Before ruPro</span><h1 id="ttl">How the work happens today</h1></div>
-    <div class="count"><b id="cnt">0</b><span id="cl">connections<br>you maintain</span></div>
+    <div class="hr"><nav class="cta" aria-label="Try or buy ruPro"><a class="ctab" href="https://pro.cognitum.one/?utm_source=github&amp;utm_medium=explainer&amp;utm_campaign=rupro-explainer-headerdemo" target="_blank" rel="noopener noreferrer">Try the demo</a><a class="ctab buy" href="https://cognitum.one/rupro?utm_source=github&amp;utm_medium=explainer&amp;utm_campaign=rupro-explainer-headerbuy" target="_blank" rel="noopener noreferrer">Download and buy</a></nav>
+    <div class="count"><b id="cnt">0</b><span id="cl">connections<br>you maintain</span></div></div>
   </header>
 
   <main class="stage"><svg id="svg" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of a developer's tools, accounts, machines and devices"></svg><svg id="svg2" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro: sandboxed workspaces, a central dashboard, networked hosts and a mobile app"></svg><svg id="svg3" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of Meta-LLM setup help and routing, per-repo MetaHarness and the Darwin and Flywheel loop"></svg><button id="ovb" class="ovb" type="button">⤢ Overview</button><svg id="svg5" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Capability guide diagrams"></svg><svg id="svg4" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro workflow automation, reusable workflows and one dashboard"></svg></main>
