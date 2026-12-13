@@ -111,7 +111,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
 .node.app .bx{fill:#18213a}
 .pill{fill:#0c1224;stroke:#33426a}
 
-.ovb{display:none;position:absolute;right:10px;bottom:10px;z-index:5;background:#0f1730cc;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ovb,.panb{display:none;position:absolute;right:10px;bottom:10px;z-index:5;background:#0f1730cc;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px system-ui;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(max-width:700px) and (orientation:portrait){
   .app{padding:0 12px env(safe-area-inset-bottom,0px)}
   header{padding:10px 0 8px;flex-wrap:wrap;align-items:center;gap:8px}
@@ -124,7 +124,9 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
   .count{padding:5px 11px;gap:8px;font-size:10.5px;border-radius:12px}
   .count b{font-size:20px}
   .stage{border-radius:14px;padding:2px}
-  .ovb{display:block}
+  .ovb,.panb{display:block}
+  .panb{right:auto;left:10px}
+  .stage{touch-action:pan-y}
   .caps{min-height:0;height:12.4em;overflow-y:auto;padding:10px 2px 0;-webkit-overflow-scrolling:touch}
   .cap{font-size:14.5px;line-height:1.35}
   .cap .n{font-size:10px;padding:1px 8px}
@@ -149,7 +151,7 @@ button.b:disabled{opacity:.35;cursor:default;transform:none}
     <div class="count"><b id="cnt">0</b><span id="cl">connections<br>you maintain</span></div></div>
   </header>
 
-  <main class="stage"><svg id="svg" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of a developer's tools, accounts, machines and devices"></svg><svg id="svg2" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro: sandboxed workspaces, a central dashboard, networked hosts and a mobile app"></svg><svg id="svg3" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of Meta-LLM setup help and routing, per-repo MetaHarness and the Darwin and Flywheel loop"></svg><button id="ovb" class="ovb" type="button">⤢ Overview</button><svg id="svg5" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Capability guide diagrams"></svg><svg id="svg4" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro workflow automation, reusable workflows and one dashboard"></svg></main>
+  <main class="stage"><svg id="svg" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of a developer's tools, accounts, machines and devices"></svg><svg id="svg2" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro: sandboxed workspaces, a central dashboard, networked hosts and a mobile app"></svg><svg id="svg3" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of Meta-LLM setup help and routing, per-repo MetaHarness and the Darwin and Flywheel loop"></svg><button id="ovb" class="ovb" type="button">⤢ Overview</button><button id="panb" class="panb" type="button" aria-pressed="false">❚❚ Hold</button><svg id="svg5" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Capability guide diagrams"></svg><svg id="svg4" class="hide" viewBox="0 0 1100 580" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagram of ruPro workflow automation, reusable workflows and one dashboard"></svg></main>
 
   <div class="caps">
     <p class="cap"><span class="n">1 / 36</span><b>A developer, a laptop, Claude, and a project on GitHub.</b><small>This is how most people picture it: one person, one agent, one repo.</small></p>
@@ -1543,7 +1545,7 @@ window.onStepB(window.__step||0);
 /* Portrait phones: a "camera" zooms and pans each diagram so text stays readable; tap to pan, Overview shows everything. */
 (function(){
 const mq=window.matchMedia('(max-width:700px) and (orientation:portrait)');
-const stage=document.querySelector('.stage'),ovb=document.getElementById('ovb');
+const stage=document.querySelector('.stage'),ovb=document.getElementById('ovb'),panb=document.getElementById('panb');
 const SV=['svg','svg2','svg3','svg4','svg5'].map(id=>document.getElementById(id));
 const sceneOf=s=>s<=5?0:s<=9?1:s<=12?2:s<=15?3:4;
 const FULL=[0,0,1100,580];
@@ -1557,7 +1559,7 @@ const CAM=[
  {w:560,t:[300,850]}, {w:400,t:[200,550,900]}, {w:560,t:[300,800]}, {w:560,t:[330,880]}, {w:520,t:[260,600,920]},
  {w:560,t:[300,800]}, {w:560,t:[350,800]}, {w:400,t:[200,550,900]}, {w:560,t:[300,800]}, {w:400,t:[200,550,900]},
  {w:400,t:[210,550,890]}];
-let step=0,ov=false,ti=0,cur=null,raf=0,pauseUntil=0,lastScene=-1;
+let step=0,ov=false,ti=0,cur=null,raf=0,lastScene=-1,held=false;
 function vb(c,ti){
   const sv=SV[sceneOf(step)],a=(sv.clientWidth||1)/(sv.clientHeight||1);
   if(c.full||ov)return a>1100/580?[550-290*a,0,580*a,580]:[0,290-550/a,1100,1100/a];
@@ -1573,27 +1575,47 @@ function apply(box,instant){
     if(k<1)raf=requestAnimationFrame(f);})(t0);
 }
 function reset(){SV.forEach(sv=>sv.setAttribute('viewBox',FULL.join(' ')));cur=null;lastScene=-1;}
-function go(instant){if(!mq.matches){return;}apply(vb(CAM[step],ti),instant);ovb.textContent=ov?'⤡ Zoom in':'⤢ Overview';}
+function go(instant){if(!mq.matches){return;}apply(vb(CAM[step],ti),instant);ovb.textContent=ov?'⤡ Zoom in':'⤢ Overview';setHeld(held);}
+function setHeld(h){held=h;panb.textContent=h?'▶ Auto-pan · drag to look':'❚❚ Hold';panb.setAttribute('aria-pressed',h);}
 function onStep(s){const was=step;step=s;ti=0;ov=false;
   if(!mq.matches)return;
   SV.forEach((sv,i)=>{if(i!==sceneOf(s)){sv.setAttribute('viewBox',FULL.join(' '));}});
   go(sceneOf(was)!==sceneOf(s)||!cur);}
-// auto pan between targets / follow env
-setInterval(()=>{if(!mq.matches||ov||Date.now()<pauseUntil)return;const c=CAM[step];
+// auto pan between targets / follow env, unless the reader has taken over (tap or drag holds it)
+setInterval(()=>{if(!mq.matches||ov||held)return;const c=CAM[step];
   if(c.follow){go();return;}
   if(c.t&&c.t.length>1){ti=(ti+1)%c.t.length;go();}},3600);
-setInterval(()=>{if(mq.matches&&!ov&&CAM[step].follow)go();},500);
-stage.addEventListener('click',e=>{if(!mq.matches||e.target===ovb)return;const c=CAM[step];
-  if(c.t&&c.t.length>1){ov=false;ti=(ti+1)%c.t.length;pauseUntil=Date.now()+9000;go();}});
-ovb.addEventListener('click',()=>{ov=!ov;pauseUntil=Date.now()+9000;go();});
+setInterval(()=>{if(mq.matches&&!ov&&!held&&CAM[step].follow)go();},500);
+let dragged=false;
+// tap the diagram: hold the camera where it is; tap again to resume auto-pan (links still open)
+stage.addEventListener('click',e=>{if(!mq.matches||e.target===ovb||e.target===panb||e.target.closest('a'))return;
+  if(dragged){dragged=false;return;}
+  setHeld(!held);if(!held)go();});
+panb.addEventListener('click',()=>{setHeld(!held);if(!held)go();});
+ovb.addEventListener('click',()=>{ov=!ov;go();});
 const relayout=()=>{if(mq.matches){cur=null;go(true);}else reset();};
 mq.addEventListener&&mq.addEventListener('change',relayout);addEventListener('resize',()=>{if(mq.matches){cur=null;go(true);}});
-// swipe left/right to step
-let sx=0,sy=0,st=0;
+const stepBy=d=>document.getElementById(d>0?'next':'prev').click();
+// drag sideways on the diagram to pan it; drag on past its edge to change step (finger moving left = forward)
+let sx=0,sy=0,st=0,x0=0,over=0,axis='',ppu=1;
+const zoomed=()=>mq.matches&&!ov&&!CAM[step].full&&cur&&cur[2]<1100;
+stage.addEventListener('touchstart',e=>{if(!mq.matches)return;const t=e.changedTouches[0];
+  sx=t.clientX;sy=t.clientY;st=Date.now();axis='';over=0;dragged=false;
+  if(cur){x0=cur[0];ppu=(SV[sceneOf(step)].clientWidth||1)/cur[2];}},{passive:true});
+stage.addEventListener('touchmove',e=>{if(!mq.matches)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(!axis&&Math.hypot(dx,dy)>8)axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(axis!=='x')return;dragged=true;
+  if(!zoomed()){over=dx;return;}
+  if(!held)setHeld(true);cancelAnimationFrame(raf);
+  const want=x0-dx/ppu,x=Math.max(-10,Math.min(1110-cur[2],want));
+  over=(x-want)*ppu;cur[0]=x;SV[sceneOf(step)].setAttribute('viewBox',cur.map(n=>n.toFixed(2)).join(' '));},{passive:true});
+stage.addEventListener('touchend',e=>{if(!mq.matches||axis!=='x')return;
+  if(Math.abs(over)>(zoomed()?70:56))stepBy(over<0?1:-1);},{passive:true});
+// swipe left/right elsewhere (header, buttons) to step
 const area=document.querySelector('.app');
 area.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
-area.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700&&!e.target.closest('.caps')){document.getElementById(dx<0?'next':'prev').click();}},{passive:true});
+area.addEventListener('touchend',e=>{if(e.target.closest('.stage,.caps'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700)stepBy(dx<0?1:-1);},{passive:true});
 const base=window.onStepB;
 window.onStepB=function(s){base&&base(s);onStep(s);};
 window.onStepB(window.__step||0);relayout();
